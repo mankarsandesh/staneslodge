@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stanes Lodge Dental Practice | Staines-upon-Thames</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2137;
+    --teal: #1a5c6b;
+    --teal-light: #2a8a9e;
+    --gold: #c8a96e;
+    --gold-light: #e8d4a8;
+    --cream: #f7f3ee;
+    --cream-dark: #ede8e0;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(13,33,55,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+  }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .nav-logo { display: flex; flex-direction: column; }
+  .nav-logo-main { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; color: #fff; letter-spacing: 0.01em; line-height: 1; }
+  .nav-logo-sub { font-size: 0.65rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 3px; }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.5rem 0.85rem; border-radius: 4px; transition: all 0.2s; }
+  .nav-links a:hover { color: var(--gold); background: rgba(200,169,110,0.1); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; border-radius: 4px; padding: 0.5rem 1.1rem !important; font-weight: 500; }
+  .nav-cta:hover { background: #d4b87e !important; color: var(--navy) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a52 55%, #0f3348 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 70px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,92,107,0.35) 0%, transparent 70%);
+  }
+  .hero-decor {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 650px; height: 650px; border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.12);
+  }
+  .hero-decor-2 {
+    position: absolute; right: 30px; top: 50%; transform: translateY(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.08);
+  }
+  .hero-decor-3 {
+    position: absolute; right: 140px; top: 50%; transform: translateY(-50%);
+    width: 360px; height: 360px; border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.15);
+    background: radial-gradient(circle, rgba(26,92,107,0.2) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+  .hero-eyebrow { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px; }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 500; color: #fff; line-height: 1.05; margin-bottom: 1.5rem; max-width: 680px; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-desc { color: rgba(255,255,255,0.65); font-size: 1.05rem; line-height: 1.75; max-width: 500px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.25s; display: inline-block; }
+  .btn-primary:hover { background: #d4b87e; transform: translateY(-1px); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.25s; display: inline-block; }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; color: #fff; line-height: 1; }
+  .hero-stat-label { color: rgba(255,255,255,0.45); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+  /* SECTION LAYOUTS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label { color: var(--teal); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--teal); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; color: var(--navy); line-height: 1.2; }
+  .section-title em { font-style: italic; color: var(--teal-light); }
+
+  /* ABOUT */
+  #about { background: #fff; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual { position: relative; }
+  .about-img-frame {
+    width: 100%; aspect-ratio: 3/4; border-radius: 2px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-inner {
+    width: 88%; height: 88%; border-radius: 2px;
+    background: linear-gradient(160deg, #1e4d63 0%, #0d2137 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+  }
+  .about-icon-large { width: 80px; height: 80px; opacity: 0.3; }
+  .about-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--gold); color: var(--navy); border-radius: 4px;
+    padding: 1.25rem 1.5rem; text-align: center;
+    box-shadow: 0 8px 32px rgba(200,169,110,0.3);
+  }
+  .about-badge-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; line-height: 1; }
+  .about-badge-text { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+  .about-desc { color: var(--text-mid); font-size: 1rem; line-height: 1.85; margin: 1.25rem 0; font-weight: 300; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .about-feature { display: flex; align-items: flex-start; gap: 10px; }
+  .about-feature-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+  .about-feature-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.5; }
+
+  /* SERVICES */
+  #services { background: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .service-card {
+    background: #fff; border-radius: 4px; padding: 2.5rem 2rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s; cursor: default; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(13,33,55,0.1); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { width: 48px; height: 48px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+  .service-num { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 0.5rem; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem; }
+  .service-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; font-weight: 300; }
+
+  /* TREATMENTS */
+  #treatments { background: var(--navy); }
+  #treatments .section-label { color: var(--gold); }
+  #treatments .section-label::before { background: var(--gold); }
+  #treatments .section-title { color: #fff; }
+  .treatments-intro { color: rgba(255,255,255,0.55); font-size: 1rem; line-height: 1.75; max-width: 540px; margin: 1rem 0 3rem; font-weight: 300; }
+  .treatments-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+  .treatment-item {
+    background: rgba(255,255,255,0.03); padding: 1.75rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.2s; cursor: default;
+  }
+  .treatment-item:hover { background: rgba(200,169,110,0.08); }
+  .treatment-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; color: rgba(255,255,255,0.9); }
+  .treatment-arrow { color: var(--gold); font-size: 1.1rem; opacity: 0.6; }
+  .treatments-cta { margin-top: 3rem; }
+
+  /* TEAM */
+  #team { background: #fff; }
+  .team-intro { color: var(--text-mid); max-width: 520px; margin: 1rem 0 3rem; font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .team-card { text-align: center; }
+  .team-avatar {
+    width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 1rem;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid var(--cream-dark);
+  }
+  .team-initials { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: rgba(255,255,255,0.85); }
+  .team-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--navy); }
+  .team-role { font-size: 0.78rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px; }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info-block { margin-bottom: 2rem; }
+  .contact-info-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--teal); margin-bottom: 0.5rem; }
+  .contact-info-val { font-size: 1.05rem; color: var(--navy); font-weight: 400; }
+  .contact-info-sub { font-size: 0.88rem; color: var(--text-mid); margin-top: 2px; font-weight: 300; }
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .hours-table td { padding: 0.6rem 0; font-size: 0.9rem; }
+  .hours-table td:first-child { color: var(--text-mid); font-weight: 300; }
+  .hours-table td:last-child { text-align: right; color: var(--navy); }
+  .contact-card { background: #fff; border-radius: 4px; padding: 2.5rem; border: 1px solid rgba(0,0,0,0.07); }
+  .emergency-box { background: var(--navy); border-radius: 4px; padding: 2rem; margin-top: 2rem; }
+  .emergency-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--gold); margin-bottom: 0.75rem; }
+  .emergency-item { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.65; font-weight: 300; }
+  .emergency-item span { color: rgba(255,255,255,0.9); }
+
+  /* MAP PLACEHOLDER */
+  .map-embed { background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f0 100%); border-radius: 4px; overflow: hidden; position: relative; height: 220px; display: flex; align-items: center; justify-content: center; margin-top: 1.5rem; border: 1px solid rgba(0,0,0,0.08); }
+  .map-label { font-size: 0.85rem; color: var(--teal); text-align: center; }
+  .map-directions-link { display: inline-block; margin-top: 8px; font-size: 0.8rem; color: var(--teal); text-decoration: underline; }
+
+  /* FOOTER */
+  footer { background: #070f1a; color: rgba(255,255,255,0.45); padding: 2.5rem 2rem; text-align: center; }
+  footer a { color: var(--gold); opacity: 0.7; text-decoration: none; font-size: 0.82rem; }
+  footer a:hover { opacity: 1; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.82rem; }
+
+  /* PHONE BAR */
+  .phone-bar { background: var(--teal); padding: 0.65rem 2rem; text-align: center; }
+  .phone-bar a { color: rgba(255,255,255,0.95); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.04em; }
+  .phone-bar a:hover { color: var(--gold-light); }
+  .phone-bar span { color: rgba(255,255,255,0.5); margin: 0 0.75rem; }
+
+  /* DIVIDER LINE */
+  .gold-line { width: 48px; height: 2px; background: var(--gold); margin: 1.25rem 0; }
+
+  /* TRAVEL */
+  .travel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .travel-card { background: #fff; border-radius: 4px; padding: 1.75rem; border: 1px solid rgba(0,0,0,0.07); }
+  .travel-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+  .travel-head { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+  .travel-body { font-size: 0.85rem; color: var(--text-mid); line-height: 1.7; font-weight: 300; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+    .treatments-list { grid-template-columns: 1fr; }
+    .travel-grid { grid-template-columns: 1fr; }
+    .about-badge { bottom: 1rem; right: 1rem; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .team-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    .about-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PHONE BAR -->
+<div class="phone-bar" style="position:fixed;top:0;width:100%;z-index:101;">
+  <a href="tel:01784452186">&#9742; 01784 452186</a>
+  <span>|</span>
+  <a href="mailto:reception@staneslodge.co.uk">reception@staneslodge.co.uk</a>
+</div>
+
+<!-- NAV -->
+<nav style="top:36px;">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="nav-logo-main">Stanes Lodge</span>
+      <span class="nav-logo-sub">Dental Practice</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">Our Practice</a>
+      <a href="#services">Services</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#team">Our Team</a>
+      <a href="#contact" class="nav-cta">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-decor"></div>
+  <div class="hero-decor-2"></div>
+  <div class="hero-decor-3"></div>
+  <div class="hero-content" style="width:100%;">
+    <p class="hero-eyebrow">Established in the 1930s &mdash; Staines-upon-Thames</p>
+    <h1 class="hero-title">Your Friendly<br><em>Local Dentist</em><br>in Staines</h1>
+    <p class="hero-desc">Quality dental care tailored to you. Welcoming NHS, Denplan and private patients &mdash; adults and children alike.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book an Appointment</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">90+</div>
+        <div class="hero-stat-label">Years of Care</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">NHS</div>
+        <div class="hero-stat-label">Patients Welcome</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Experienced Dentists</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-frame">
+          <div class="about-img-inner">
+            <svg class="about-icon-large" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="38" stroke="white" stroke-width="1.5"/>
+              <path d="M26 28c0-7.7 6.3-14 14-14s14 6.3 14 14c0 5.2-2.8 9.7-7 12.1V52c0 2.2-1.8 4-4 4h-6c-2.2 0-4-1.8-4-4V40.1C28.8 37.7 26 33.2 26 28z" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="33" y1="44" x2="47" y2="44" stroke="white" stroke-width="1.5"/>
+              <line x1="33" y1="50" x2="47" y2="50" stroke="white" stroke-width="1.5"/>
+            </svg>
+            <p style="color:rgba(255,255,255,0.25);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;font-family:'DM Sans',sans-serif;">Stanes Lodge</p>
+          </div>
+          <!-- Decorative corner accent -->
+          <div style="position:absolute;bottom:0;right:0;width:80px;height:80px;background:var(--gold);opacity:0.15;"></div>
+          <div style="position:absolute;top:1.5rem;left:1.5rem;width:30px;height:30px;border-top:2px solid rgba(200,169,110,0.5);border-left:2px solid rgba(200,169,110,0.5);"></div>
+          <div style="position:absolute;bottom:1.5rem;right:1.5rem;width:30px;height:30px;border-bottom:2px solid rgba(200,169,110,0.5);border-right:2px solid rgba(200,169,110,0.5);"></div>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">1930s</div>
+          <div class="about-badge-text">Est. Staines</div>
+        </div>
+      </div>
+      <div style="padding-top:1rem;">
+        <p class="section-label">About the Practice</p>
+        <h2 class="section-title">A Practice Built on<br><em>Trust &amp; Community</em></h2>
+        <div class="gold-line"></div>
+        <p class="about-desc">Stanes Lodge Dental Practice was first established in the 1930s and has been providing dental services to the residents of Staines-upon-Thames and beyond ever since.</p>
+        <p class="about-desc">We are a friendly, welcoming practice and our aim is to provide good quality dental care to all our patients. Stanes Lodge welcomes adults and children and we have many families on our books.</p>
+        <p class="about-desc" style="margin-bottom:0.5rem;">We are conveniently located on Kingston Road, just a 3-minute walk from Staines Railway Station, with dedicated parking available at the front of the building.</p>
+        <div class="about-features">
+          <div class="about-feature"><div class="about-feature-dot"></div><div class="about-feature-text">Disabled &amp; wheelchair access with ground-floor surgery</div></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><div class="about-feature-text">Two patient parking spaces at the front</div></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><div class="about-feature-text">3 minutes from Staines Railway Station</div></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><div class="about-feature-text">NHS, Denplan &amp; private patients welcome</div></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><div class="about-feature-text">Recently refurbished modern surgeries</div></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><div class="about-feature-text">Welcoming families for generations</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">How We Can Help</p>
+    <h2 class="section-title">Our <em>Services</em></h2>
+    <div class="gold-line"></div>
+    <div class="services-grid">
+      <!-- NHS -->
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">NHS Dental Care</div>
+        <p class="service-desc">We are proud to offer NHS dental treatment to registered patients. Routine check-ups, fillings, and essential care delivered with the same quality and warmth as our private offering.</p>
+        <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(0,0,0,0.07);">
+          <span style="font-size:0.78rem;color:var(--teal);text-transform:uppercase;letter-spacing:0.1em;">NHS Band 1 &bull; Band 2 &bull; Band 3</span>
+        </div>
+      </div>
+      <!-- PRIVATE -->
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">Private Treatment</div>
+        <p class="service-desc">Our private dental service gives you access to a wider range of treatments and the flexibility of scheduling. Experience dentistry in a relaxed, unhurried environment focused on your comfort.</p>
+        <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(0,0,0,0.07);">
+          <span style="font-size:0.78rem;color:var(--teal);text-transform:uppercase;letter-spacing:0.1em;">Flexible appointments available</span>
+        </div>
+      </div>
+      <!-- DENPLAN -->
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">Denplan Payment Plan</div>
+        <p class="service-desc">Spread the cost of your dental care with a Denplan membership. Enjoy routine examinations and hygiene visits included in one simple monthly payment, with no surprise bills.</p>
+        <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(0,0,0,0.07);">
+          <span style="font-size:0.78rem;color:var(--teal);text-transform:uppercase;letter-spacing:0.1em;">Simple monthly payments</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;padding:2rem;background:#fff;border-radius:4px;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--navy);">Not sure which service is right for you?</p>
+        <p style="font-size:0.88rem;color:var(--text-mid);margin-top:4px;font-weight:300;">Call our reception team and we'll be happy to guide you.</p>
+      </div>
+      <a href="tel:01784452186" class="btn-primary" style="white-space:nowrap;">&#9742; Call 01784 452186</a>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+      <div>
+        <p class="section-label" style="color:var(--gold);">What We Do</p>
+        <h2 class="section-title" style="color:#fff;">Full Range of<br><em style="color:var(--gold-light);">Dental Treatments</em></h2>
+        <div class="gold-line"></div>
+        <p class="treatments-intro">We offer a comprehensive range of dental treatments to restore, protect and enhance your smile. Our experienced team is here to discuss all your options and find the best solution for your needs.</p>
+        <a href="#contact" class="btn-primary">Request a Consultation</a>
+      </div>
+      <div>
+        <div class="treatments-list">
+          <div class="treatment-item">
+            <span class="treatment-name">Dentures</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Root Canal Treatment</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Crowns</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Bridges</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Veneers</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Tooth Whitening</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">White Fillings</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Preventive Care</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Extractions &amp; Oral Surgery</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+          <div class="treatment-item">
+            <span class="treatment-name">Hygienist Services</span>
+            <span class="treatment-arrow">&#8594;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <p class="section-label">Meet the Team</p>
+    <h2 class="section-title"><em>Our Dental</em> Professionals</h2>
+    <div class="gold-line"></div>
+    <p class="team-intro">Our dedicated team of experienced dentists, hygienists, nurses and reception staff are committed to making your visit as comfortable and effective as possible.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar"><span class="team-initials">NC</span></div>
+        <div class="team-name">Dr Neelam Chadha</div>
+        <div class="team-role">Dentist</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a6b5c,#0d3728);"><span class="team-initials">JR</span></div>
+        <div class="team-name">Dr Josephine Royle</div>
+        <div class="team-role">Dentist</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#3a3a6b,#1a1a45);"><span class="team-initials">ON</span></div>
+        <div class="team-name">Dr Olga Ninkovic</div>
+        <div class="team-role">Dentist</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#6b3a1a,#3d1f08);"><span class="team-initials">ZO</span></div>
+        <div class="team-name">Dr Zhala Othman</div>
+        <div class="team-role">Dentist</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a5c6b,#0d2137);"><span class="team-initials">AK</span></div>
+        <div class="team-name">Dr Ashish Kapur</div>
+        <div class="team-role">Dentist</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#6b1a4a,#3d0f2b);"><span class="team-initials">RM</span></div>
+        <div class="team-name">Dr Renaisa Malik</div>
+        <div class="team-role">Dentist</div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;">
+      <div style="padding:1.25rem;background:var(--cream);border-radius:4px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--navy);">Hygienists</div>
+        <div style="font-size:0.8rem;color:var(--text-mid);margin-top:4px;font-weight:300;">Professional hygiene services</div>
+      </div>
+      <div style="padding:1.25rem;background:var(--cream);border-radius:4px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--navy);">Nursing Staff</div>
+        <div style="font-size:0.8rem;color:var(--text-mid);margin-top:4px;font-weight:300;">Caring support throughout</div>
+      </div>
+      <div style="padding:1.25rem;background:var(--cream);border-radius:4px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--navy);">Reception</div>
+        <div style="font-size:0.8rem;color:var(--text-mid);margin-top:4px;font-weight:300;">Friendly, helpful team</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Visit Us in <em>Staines</em></h2>
+    <div class="gold-line"></div>
+    <div class="contact-grid" style="margin-top:2.5rem;">
+      <!-- LEFT -->
+      <div>
+        <div class="contact-card">
+          <div class="contact-info-block">
+            <div class="contact-info-label">Address</div>
+            <div class="contact-info-val">Stanes Lodge Dental Practice</div>
+            <div class="contact-info-sub">33 Kingston Road, Staines Upon Thames, Middlesex, TW18 4ND</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+            <div class="contact-info-block" style="margin-bottom:0;">
+              <div class="contact-info-label">Telephone</div>
+              <div class="contact-info-val"><a href="tel:01784452186" style="color:var(--navy);text-decoration:none;">01784 452186</a></div>
+            </div>
+            <div class="contact-info-block" style="margin-bottom:0;">
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val" style="font-size:0.9rem;"><a href="mailto:reception@staneslodge.co.uk" style="color:var(--teal);text-decoration:none;word-break:break-word;">reception@staneslodge.co.uk</a></div>
+            </div>
+          </div>
+          <div class="contact-info-label" style="margin-bottom:0.75rem;">Opening Hours</div>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>8:30am &ndash; 5:30pm</td></tr>
+            <tr><td>Tuesday</td><td>8:30am &ndash; 5:30pm</td></tr>
+            <tr><td>Wednesday</td><td>8:30am &ndash; 5:30pm</td></tr>
+            <tr><td>Thursday</td><td>8:30am &ndash; 5:30pm</td></tr>
+            <tr style="border-bottom:none;"><td>Friday</td><td>8:30am &ndash; 5:00pm</td></tr>
+          </table>
+        </div>
+        <div class="emergency-box">
+          <div class="emergency-title">&#x26A0; Out-of-Hours Emergency</div>
+          <div class="emergency-item">Private &amp; Denplan patients: call <span>07742 506300</span></div>
+          <div class="emergency-item" style="margin-top:6px;">NHS patients: call <span>NHS 111 (dial 111)</span></div>
+        </div>
+      </div>
+      <!-- RIGHT -->
+      <div>
+        <div class="travel-grid">
+          <div class="travel-card">
+            <div class="travel-icon">&#x1F697;</div>
+            <div class="travel-head">Travelling by Car</div>
+            <p class="travel-body">Located on Kingston Road close to the A30/A308 junction (Crooked Billet Roundabout). Just 2 miles from the M25 Junction 13. Ample parking at Kingston Road Car Park (TW18 4LQ) across the road, plus two spaces at the practice (one disabled).</p>
+          </div>
+          <div class="travel-card">
+            <div class="travel-icon">&#x1F686;</div>
+            <div class="travel-head">Travelling by Train</div>
+            <p class="travel-body">Just a 3-minute walk from Staines Railway Station (Network Southeast). Exit onto Station Approach, cross at the Zebra Crossing, turn left on Kingston Road and continue past the church.</p>
+          </div>
+        </div>
+        <div class="map-embed" style="margin-top:1.5rem;">
+          <div style="text-align:center;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin:0 auto 8px;display:block;"><circle cx="18" cy="16" r="6" stroke="#1a5c6b" stroke-width="2"/><path d="M18 2C11.4 2 6 7.4 6 14c0 9 12 20 12 20s12-11 12-20c0-6.6-5.4-12-12-12z" stroke="#1a5c6b" stroke-width="2" fill="rgba(26,92,107,0.1)"/></svg>
+            <p class="map-label">33 Kingston Road, Staines Upon Thames<br>TW18 4ND</p>
+            <a href="https://maps.google.com/?q=Stanes+Lodge+Dental+Practice,33+Kingston+Road,Staines+TW18+4ND" target="_blank" class="map-directions-link">Open in Google Maps &#8594;</a>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;background:#fff;border-radius:4px;padding:1.5rem;border:1px solid rgba(0,0,0,0.07);">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--navy);margin-bottom:0.5rem;">Ready to book an appointment?</p>
+          <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:1.25rem;font-weight:300;">Call us during opening hours or send us an email. We look forward to welcoming you to the practice.</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="tel:01784452186" class="btn-primary">&#9742; Call Us Now</a>
+            <a href="mailto:reception@staneslodge.co.uk" class="btn-outline" style="color:var(--navy);border-color:rgba(0,0,0,0.25);">Send an Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,255,255,0.6);margin-right:0.75rem;">Stanes Lodge Dental Practice</span>
+      &copy; 2026. All rights reserved.
+    </div>
+    <div style="display:flex;gap:1.5rem;align-items:center;">
+      <a href="#">Cookie Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="mailto:reception@staneslodge.co.uk">reception@staneslodge.co.uk</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth active nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = '';
+      if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--gold)';
+    });
+  });
+</script>
+</body>
+</html>
